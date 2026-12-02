@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Lobby — Project BattleZone</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="961618176baeb372===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFC68B',
+        'on-primary': '#492900',
+        'primary-container': '#FF9F1C',
+        'on-primary-container': '#2C1700',
+        'secondary': '#7BD0FF',
+        'on-secondary': '#00354A',
+        'secondary-container': '#00A6E0',
+        'on-secondary-container': '#001E2C',
+        'tertiary': '#90DAFF',
+        'on-tertiary': '#003547',
+        'tertiary-container': '#00C3FD',
+        'on-tertiary-container': '#001E2B',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#6EE7B7',
+        'on-success': '#064E3B',
+        'background': '#111317',
+        'on-background': '#E2E2E6',
+        'surface': '#111317',
+        'surface-dim': '#0C0E11',
+        'surface-bright': '#37393D',
+        'surface-container-lowest': '#0C0E11',
+        'surface-container-low': '#1A1C1F',
+        'surface-container': '#1E2023',
+        'surface-container-high': '#282A2D',
+        'surface-container-highest': '#333538',
+        'on-surface': '#E2E2E6',
+        'surface-variant': '#2F3034',
+        'on-surface-variant': '#C6C6CA',
+        'outline': '#76777B',
+        'outline-variant': '#45474A',
+        'inverse-surface': '#E2E2E6',
+        'inverse-on-surface': '#2F3034',
+        'inverse-primary': '#895100',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Hubot Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700;800&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between relative overflow-hidden border-x border-outline-variant">
+
+    <!-- Top HUD Bar: Profile, Currency, Notifications, Settings -->
+    <header class="relative z-20 px-page-margin pt-gutter-lg pb-gutter-sm bg-surface-container-lowest/90 border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+      <!-- Player Profile -->
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="VANGUARD_07 avatar" class="w-10 h-10 shrink-0 rounded bg-surface-container-high border border-primary overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAstgfmwkVvkdv1cUwTBukf3NRGuNua3pqBO8KCyQcjfP7BUR_vc8XBwdwoRdU9B-QnOTEgXhX2lDj9gciRoRUl7dp5jufv73EPFoTvjhk5uhlq3ous2EM5pH6_g-E6R2I3jFTnIiEI3njiR271Q6m4bB5DL7KrdVm_S4KqBVSQVRFlKvL19ZeYyZ6ToAiXj62CxHBwXhrM8qpRq_xnESBvwBRZcza1XtLaHcERuSIv4M6oCVdrJ8q3" alt="VANGUARD_07 tactical emblem" class="w-full h-full object-cover" data-stitch-original-src="9eb65b53c4ba7dd5===../../images/player_emblem.jpg">
+        </div>
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">VANGUARD_07</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center shrink-0 px-1.5 py-0.5 bg-surface-container-high border border-outline-variant rounded-sm text-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">APEX II</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">LV.42</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Currency + Utility Actions -->
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 bg-surface-container border border-outline-variant rounded">
+          <div class="flex items-center gap-1">
+            <span class="w-2 h-2 rounded-sm bg-primary-container inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">12.4K</span>
+          </div>
+          <span class="w-px h-3 bg-outline-variant" aria-hidden="true"></span>
+          <div class="flex items-center gap-1">
+            <span class="w-2 h-2 rounded-sm bg-secondary inline-block" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">380</span>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications, 3 unread" class="relative inline-flex items-center justify-center w-9 h-9 bg-surface-container-high text-on-surface rounded border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-bright hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 bg-primary-container text-on-primary-container rounded-sm font-mono text-mono-sm tabular-nums">
+            <span data-design-text-token="mono-sm">3</span>
+          </span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-high text-on-surface rounded border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-bright hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Stage: 3D Operative Showcase & Customization -->
+    <main class="relative flex-1 flex flex-col justify-between min-h-[420px] bg-surface-dim overflow-hidden">
+      <!-- Operative 3D Render -->
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmdF0mIK9pVxDCi_4zqMbNtReirJUhaD6hw8RLFFoAKD1M4ebjET1ZR5RylzVU754V6ftD9PSx5bvUdHzROv0enUSnGAt1S7zxZxCKCvOVJlGwBYjx8HdgoBloIyENqn3GWoIlLUq1-S34XzBfYV3D6YVA4iUt4OTTPxbwvXBktRvxej2KsgINXeGbQpf6rcwECTsW-ziqCg1icMQ8KmEFa0V1IreblUNgibeRdLe7VuBLNx_uTbz1ES7z-w0" alt="Equipped tactical operative in matte charcoal armor" class="absolute inset-0 w-full h-full object-cover object-top" data-stitch-original-src="ae5fbb2b7aa7fc69===../../images/operative_showcase.jpg">
+      <!-- Subtle Scrims for HUD Legibility -->
+      <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-surface-dim/85 to-transparent pointer-events-none"></div>
+      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-surface via-surface/70 to-transparent pointer-events-none"></div>
+
+      <!-- Stage Top Telemetry -->
+      <div class="relative z-10 px-page-margin pt-gutter-md flex items-center justify-between">
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-sm py-1 bg-surface-container-lowest/85 border border-outline-variant rounded-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">SEASON 04 · APEX</span>
+        </div>
+
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 bg-surface-container-lowest/85 border border-outline-variant rounded-sm">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Server latency optimal" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">28 ms</span>
+        </div>
+      </div>
+
+      <!-- Stage Bottom Controls: Squad Slots + Customize -->
+      <div class="relative z-10 px-page-margin pb-gutter-md flex items-end justify-between gap-gutter-sm">
+        <!-- Squad Readiness Slots -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">SQUAD · 1/4</span>
+          <div class="flex items-center gap-gutter-xs">
+            <div class="w-9 h-9 rounded bg-surface-container-high border border-primary flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">YOU</span>
+            </div>
+            <button type="button" aria-label="Invite squadmate to slot 2" class="w-9 h-9 rounded bg-surface-container-lowest/85 border border-outline-variant border-dashed flex items-center justify-center text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+            </button>
+            <button type="button" aria-label="Invite squadmate to slot 3" class="w-9 h-9 rounded bg-surface-container-lowest/85 border border-outline-variant border-dashed flex items-center justify-center text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+            </button>
+            <button type="button" aria-label="Invite squadmate to slot 4" class="w-9 h-9 rounded bg-surface-container-lowest/85 border border-outline-variant border-dashed flex items-center justify-center text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Character Customization Trigger -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-surface-container-lowest/90 text-on-surface font-headline text-label-lg uppercase rounded border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="material-symbols-outlined text-base text-secondary" aria-hidden="true">checkroom</span>
+          <span data-design-text-token="label-lg">CUSTOMIZE</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Action Dock: Mode Selector + Deploy Match + Navigation -->
+    <section class="relative z-20 bg-surface-container-lowest border-t border-outline-variant flex flex-col">
+      <!-- Match Launch Controls -->
+      <div class="px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+        <!-- Mode Selector Card -->
+        <div id="mode-selector" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full bg-surface-container-high border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">ACTIVE MODE</span>
+            <h2 id="mode-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Battle Royale · Squad</h2>
+            <p id="mode-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">50 Players · Obsidian Ridge</p>
+          </div>
+          <div class="flex items-center gap-gutter-xs shrink-0 text-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">SWITCH</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">swap_horiz</span>
+          </div>
+        </div>
+
+        <!-- Primary Play CTA -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md bg-primary-container text-on-primary-container font-headline text-label-lg uppercase tracking-wider rounded border border-primary transition-colors duration-state-change ease-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary active:scale-[0.98]">
+          <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          <span data-design-text-token="label-lg">DEPLOY MATCH</span>
+        </button>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <nav aria-label="Main lobby navigation" class="grid grid-cols-4 border-t border-outline-variant bg-surface-container-low">
+        <a href="#lobby" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-gutter-sm text-primary border-t-2 border-primary">
+          <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Lobby</span>
+        </a>
+        <a href="#inventory" class="flex flex-col items-center justify-center gap-1 py-gutter-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">backpack</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Inventory</span>
+        </a>
+        <a href="#friends" class="relative flex flex-col items-center justify-center gap-1 py-gutter-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">group</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Friends</span>
+          <span class="absolute top-2 right-6 w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        </a>
+        <a href="#store" class="flex flex-col items-center justify-center gap-1 py-gutter-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Store</span>
+        </a>
+      </nav>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      var modes = [
+        { title: 'Battle Royale · Squad', meta: '50 Players · Obsidian Ridge' },
+        { title: 'Battle Royale · Solo', meta: '50 Players · Obsidian Ridge' },
+        { title: 'Team Deathmatch', meta: '5v5 · Freight Yard' },
+        { title: 'Survival · Hardcore', meta: '24 Players · Iron Perimeter' }
+      ];
+      var idx = 0;
+      var selector = document.getElementById('mode-selector');
+      var titleEl = document.getElementById('mode-title');
+      var metaEl = document.getElementById('mode-meta');
+
+      function cycleMode() {
+        idx = (idx + 1) % modes.length;
+        titleEl.textContent = modes[idx].title;
+        metaEl.textContent = modes[idx].meta;
+      }
+
+      if (selector) {
+        selector.addEventListener('click', cycleMode);
+        selector.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            cycleMode();
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

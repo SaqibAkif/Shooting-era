@@ -1,0 +1,6 @@
+{
+  "name": "Project BattleZone",
+  "description": "Tactical squad lobby, operative customization, matchmaking deployment, social roster, and armory store for Project BattleZone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
